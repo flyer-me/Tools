@@ -1,6 +1,6 @@
 ﻿# Tools Source Repository
 
-This repository is the source of truth for a set of small Windows tools.
+This repository is the source of truth for a set of small tools.
 Every tool is exactly one directory deep: `tools/<tool-id>/`, and each one carries
 a `tool.manifest.json` at its root. Nothing is nested, nothing is grouped.
 
