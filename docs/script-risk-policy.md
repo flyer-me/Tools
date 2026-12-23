@@ -20,7 +20,7 @@ Each `tool.manifest.json` declares `risk`:
 `scripts/validate-tools.ps1`, per tool:
 
 1. Parses the runtime entry if it is a `.ps1`.
-2. Checks that a `.bat` / `.cmd` entry has at least one executable line.
+2. Checks that a `.bat` / `.cmd` / `.sh` entry has at least one executable line.
 3. Scans the runtime entry and every script under `scripts/` for privileged
    operations: `HKLM:` / `HKEY_LOCAL_MACHINE`, `bcdedit`, `reg add`, `reg delete`,
    `diskpart`, `utilman.exe`, `takeown`, `icacls`, `sc config`, `shutdown /r`.

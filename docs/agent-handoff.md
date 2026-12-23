@@ -21,7 +21,7 @@ Use this checklist when handing work to another agent.
 
 ## Environment requirements
 
-- Windows environment for current script tools (`.ps1`, `.bat`, `.cmd`).
+- Windows environment for `.ps1` / `.bat` / `.cmd` script tools; Linux environment for `.sh` script tools.
 - A .NET SDK for dotnet tools. `build-tool.ps1` probes for one and says so plainly
   when it cannot find any; set `DOTNET_EXE` to pin a specific host.
 - Python 3.8+ with PyInstaller for `build.kind = python`.

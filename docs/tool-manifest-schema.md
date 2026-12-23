@@ -122,7 +122,7 @@ Supported `runtime.kind` values:
 
 It must be a **relative path inside the tool directory**. Absolute paths and `..`
 escapes are rejected. Extension must match the kind: `exe` → `.exe`,
-`script` → `.ps1` / `.bat` / `.cmd`.
+`script` → `.ps1` / `.bat` / `.cmd` / `.sh`.
 
 **File existence is only enforced by `validate-tools.ps1` when `build.kind = manual`.**
 For every other kind the entry is produced by a build step, and `artifacts` output

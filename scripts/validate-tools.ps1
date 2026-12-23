@@ -7,7 +7,7 @@ $toolsRoot = Join-Path $repoRoot "tools"
 $supportedManifestVersion = "2.2"
 $supportedRuntimeKinds = @("script", "exe", "container", "library")
 $supportedBuildKinds = @("dotnet-msbuild", "powershell", "batch", "node", "python", "go", "rust", "manual", "binary")
-$supportedScriptExtensions = @(".ps1", ".bat", ".cmd")
+$supportedScriptExtensions = @(".ps1", ".bat", ".cmd", ".sh")
 # licenseTier 说的是授权，risk 说的是这台机器被改动的程度，两者不能互相顶替。
 $supportedRiskLevels = @("low", "elevated")
 # licenseTier 是分发授权层级：free（免费无限）/ free-limited（免费有限）/ paid（付费）。
@@ -249,17 +249,17 @@ foreach ($toolDirInfo in $toolDirs) {
             }
         }
 
-        if ($scriptExt -in @(".bat", ".cmd")) {
+        if ($scriptExt -in @(".bat", ".cmd", ".sh")) {
             $lines = Get-Content -Path $runtimeEntryPath
             $commandLines = $lines | Where-Object {
                 $line = $_.Trim()
                 $line -ne "" -and
-                -not $line.StartsWith("::") -and
+                -not $line.StartsWith("::") -and -not $line.StartsWith("#") -and
                 -not $line.StartsWith("rem ", [System.StringComparison]::OrdinalIgnoreCase) -and
                 -not $line.StartsWith("@rem ", [System.StringComparison]::OrdinalIgnoreCase)
             }
             if (-not $commandLines -or $commandLines.Count -eq 0) {
-                $errors.Add("$($manifestPath): batch entry '$runtimeEntry' has no executable command lines")
+                $errors.Add("$($manifestPath): script entry '$runtimeEntry' has no executable command lines")
             }
         }
     }
@@ -274,7 +274,7 @@ foreach ($toolDirInfo in $toolDirs) {
     $scriptsDir = Join-Path $toolDir "scripts"
     if (Test-Path -LiteralPath $scriptsDir -PathType Container) {
         foreach ($scriptFile in (Get-ChildItem -LiteralPath $scriptsDir -Recurse -File -ErrorAction SilentlyContinue)) {
-            if ($scriptFile.Extension.ToLowerInvariant() -in @(".ps1", ".bat", ".cmd")) {
+            if ($scriptFile.Extension.ToLowerInvariant() -in @(".ps1", ".bat", ".cmd", ".sh")) {
                 $scanTargets.Add($scriptFile.FullName)
             }
         }

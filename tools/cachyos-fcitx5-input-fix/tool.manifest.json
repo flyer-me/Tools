@@ -1,0 +1,20 @@
+{
+  "manifestVersion": "2.2",
+  "toolId": "cachyos-fcitx5-input-fix",
+  "displayName": "CachyOS fcitx5 Chinese Input Fix",
+  "licenseTier": "free",
+  "risk": "elevated",
+  "build": {
+    "kind": "manual"
+  },
+  "runtime": {
+    "kind": "script",
+    "entry": "scripts/cachyos-fcitx5-setup.sh"
+  },
+  "artifacts": [
+    {
+      "kind": "script",
+      "pattern": "scripts/*.sh"
+    }
+  ]
+}
